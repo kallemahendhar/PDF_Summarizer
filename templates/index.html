@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PDF Summarizer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        h1 {
+            text-align: center;
+        }
+        form {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        input[type="file"] {
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .summary-box, .error-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .summary-box {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+        }
+        .error-box {
+            background-color: #ffe5e5;
+            border: 1px solid #ff9999;
+            color: #b30000;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <h1>PDF Summarizer</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label for="pdf_file">Upload a PDF file:</label><br>
+        <input type="file" name="pdf_file" id="pdf_file" accept=".pdf" required><br>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if error %}
+        <div class="error-box">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    {% if summary %}
+        <h2>Summary</h2>
+        <div class="summary-box">
+            <textarea readonly>{{ summary }}</textarea>
+        </div>
+    {% endif %}
+</body>
+</html>
